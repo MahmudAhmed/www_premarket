@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premarket Labs: security testing software for medical device testing firms</title>
+<meta name="description" content="Software for firms that run security tests on medical devices. It drafts the test cases, runs the tools and drafts the report. Your engineer confirms every finding and signs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#1f3a68;
+  --navy-dk:#152a4d;
+  --ink:#1b1f27;
+  --muted:#4a5263;
+  --rule:#d6dbe4;
+  --tint:#f6f8fb;
+  --lane:#eaf0f7;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:17px/1.6 "IBM Plex Sans",-apple-system,Helvetica,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none;transition:none;scroll-behavior:auto}}
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.top .name{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--navy);margin:0}
+.top .btn{margin:0;padding:8px 14px;font-size:14px}
+section[id],.band{scroll-margin-top:72px}
+
+/* Bands and numbered sections */
+.band{padding:56px 0}
+.band.tint{background:var(--tint)}
+.band:first-of-type{padding-top:48px}
+.sec{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 24px;border-top:1px solid var(--navy);padding-top:20px}
+.band:first-of-type .sec{border-top:0;padding-top:0}
+.num{font-family:var(--mono);font-size:14px;color:var(--navy);padding-top:6px}
+.label{font-family:var(--mono);font-size:14px;color:var(--navy);margin:0 0 20px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 22px;max-width:20ch}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0 0 20px;max-width:30ch}
+p{margin:0 0 14px;max-width:62ch}
+.small{font-size:15px;color:var(--muted)}
+.cap{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0 0 10px;max-width:none}
+.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:500;font-size:16px;text-decoration:none;padding:12px 20px;border-radius:2px;margin:12px 0 8px}
+.btn:hover{background:var(--navy-dk)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Generic filing table */
+table.filing{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;margin:4px 0 8px}
+table.filing th{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--navy);text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--navy)}
+table.filing td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.filing td:first-child{font-weight:600;white-space:nowrap}
+
+/* Paper document card */
+.doc{background:#fff;border:1px solid var(--rule);border-radius:2px;box-shadow:0 1px 2px rgba(27,31,39,.05),0 10px 28px -14px rgba(31,58,104,.28)}
+.doc-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.doc-head i{display:block;height:6px;border-radius:1px;background:#c9d1de}
+.doc-head i:first-child{width:96px;background:var(--navy);opacity:.85}
+.doc-head i:nth-child(2){width:48px}
+.doc-head i:last-child{width:28px;margin-left:auto}
+.cb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--muted);border-radius:1px;vertical-align:-1px;margin-right:6px}
+.cbs{display:flex;flex-direction:column;gap:6px;white-space:nowrap;font-size:13px}
+.lt{display:inline-block;font-family:var(--mono);font-weight:500;color:var(--navy);min-width:14px}
+
+/* 1. Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+.hero-doc{margin:6px 0 0}
+.hero-doc .doc{font-size:13px;line-height:1.45}
+.hero-doc dl{margin:0;padding:6px 18px 14px}
+.hero-doc dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid #e6eaf0}
+.hero-doc dl div:last-child{border-bottom:0}
+.hero-doc dt{font-family:var(--mono);font-size:11.5px;color:var(--navy);padding-top:1px}
+.hero-doc dd{margin:0}
+.hero-doc .cbs{flex-direction:row;gap:14px}
+.hero-doc .blank{height:16px;border-bottom:1px dashed #c9d1de}
+.hero-doc figcaption{margin-top:12px}
+
+/* 2. Writing */
+ul.facts{list-style:none;margin:8px 0 28px;padding:0;max-width:66ch}
+ul.facts li{position:relative;padding:12px 0 12px 24px;border-top:1px solid var(--rule)}
+ul.facts li:last-child{border-bottom:1px solid var(--rule)}
+ul.facts li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:7px;background:var(--navy)}
+.parts{margin:0 0 32px}
+.parts ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--navy);border-left:1px solid var(--rule);background:#fff}
+.parts li{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 14px 18px;min-height:112px;font-size:15px;line-height:1.35;font-weight:500}
+.parts li b{display:block;font-family:var(--mono);font-weight:500;font-size:22px;color:var(--navy);margin-bottom:10px}
+
+/* 3. Two-lane steps */
+table.lanes{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;line-height:1.5;margin:4px 0 24px}
+.lanes thead th{font-family:var(--mono);font-weight:500;font-size:13px;text-align:left;padding:10px 16px;border-bottom:1px solid var(--navy)}
+.lanes thead th:first-child{padding-left:28px;color:var(--navy)}
+.lanes thead .l-sw{background:var(--lane);color:var(--navy)}
+.lanes thead .l-en{background:var(--navy);color:#fff}
+.lanes tbody th{position:relative;text-align:left;font-weight:600;padding:14px 16px 14px 28px;width:24%;border-bottom:1px solid var(--rule);vertical-align:top}
+.lanes tbody th::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--navy);opacity:.35}
+.lanes tbody th::after{content:"";position:absolute;left:4px;top:21px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--navy)}
+.lanes tbody tr:first-child th::before{top:21px}
+.lanes tbody tr:last-child th::before{bottom:auto;height:21px}
+.lanes td{padding:14px 18px;vertical-align:top;border-bottom:1px solid var(--rule)}
+.lanes td.l-sw{background:var(--lane);width:46%;border-bottom-color:#fff}
+.lanes td.l-en{position:relative;width:30%;border-left:2px solid var(--navy);font-weight:500}
+.lanes td.l-en::before{content:"";position:absolute;left:-1px;top:20px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:7px solid var(--navy)}
+.stamp{border-left:3px solid var(--navy);background:var(--tint);padding:14px 18px;font-weight:500;max-width:none}
+
+/* 4. Keep */
+ul.keep{list-style:none;margin:8px 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ul.keep li{background:#fff;border:1px solid var(--rule);border-top:2px solid var(--navy);padding:18px 18px 20px;font-size:16px;line-height:1.5}
+ul.keep strong{display:block;font-size:18px;font-weight:600;margin-bottom:8px}
+
+/* 5. Four things */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--navy);border-left:1px solid var(--rule);margin:8px 0 40px}
+.cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 16px 20px;min-height:112px}
+.cell b{display:block;font-family:var(--mono);font-weight:500;font-size:22px;color:var(--navy);margin-bottom:10px}
+.cell span{font-size:16px;line-height:1.35}
+.sample{margin:0 0 36px}
+.sample:last-child{margin-bottom:0}
+table.tc{border-collapse:collapse;width:100%;min-width:780px;font-size:13.5px;line-height:1.45}
+.tc th{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--navy);text-align:left;padding:10px 12px;border-bottom:1px solid var(--navy);background:var(--tint);white-space:nowrap}
+.tc td{padding:12px;border-bottom:1px solid var(--rule);border-right:1px solid #eef1f5;vertical-align:top}
+.tc td:last-child{border-right:0}
+.tc tr:last-child td{border-bottom:0}
+.tc td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--navy)}
+.tc .w-cat{width:17%}.tc .w-type{width:13%}.tc .w-rule{width:22%}.tc .w-res{width:9%}.tc .w-find{width:9%}
+.toc{max-width:600px}
+.toc ol{list-style:none;margin:0;padding:8px 22px 14px;font-size:15px}
+.toc li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #e6eaf0}
+.toc li:last-child{border-bottom:0}
+.toc .n{font-family:var(--mono);font-size:13px;color:var(--navy)}
+.toc .src{font-family:var(--mono);font-size:12px;color:var(--navy);background:var(--tint);border:1px solid var(--rule);padding:1px 7px;white-space:nowrap}
+
+/* 6. Fit */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:8px}
+.fit > div{background:#fff;border:1px solid var(--rule);padding:20px 22px 8px}
+.fit .yes{border-top:3px solid var(--navy)}
+.fit .no{border-top:3px solid #7a8396}
+.fit p{font-size:17px}
+.fit strong{font-weight:600}
+.fit ul{margin:0 0 14px;padding-left:20px}
+.fit li{padding:4px 0;font-size:16px}
+
+/* 9. Close */
+ol.next{list-style:none;margin:8px 0 28px;padding:0;max-width:66ch}
+ol.next li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
+ol.next li:last-child{border-bottom:1px solid var(--rule)}
+ol.next b{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--navy);font-family:var(--mono);font-weight:500;font-size:15px;color:var(--navy)}
+ol.next span{padding-top:5px}
+.nodemo{font-size:18px;font-weight:500}
+.ps{margin-top:32px;max-width:62ch;background:var(--tint);border-left:3px solid var(--rule);padding:14px 18px;font-size:15px;color:var(--muted)}
+
+/* Footer */
+footer{border-top:1px solid var(--rule);padding:24px 0 40px}
+footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hero-doc{max-width:360px}
+  .parts ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  ul.keep{grid-template-columns:minmax(0,1fr)}
+  .fit{grid-template-columns:minmax(0,1fr)}
+  table.filing td:first-child{white-space:normal}
+}
+@media (max-width:700px){
+  table.lanes,.lanes tbody,.lanes tr,.lanes th,.lanes td{display:block;width:auto}
+  .lanes tbody th,.lanes td.l-sw,.lanes td.l-en{width:auto}
+  .lanes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .lanes tbody tr{border:1px solid var(--rule);border-top:2px solid var(--navy);margin:0 0 12px;background:#fff}
+  .lanes tbody th{padding:12px 14px;border-bottom:1px solid var(--rule);font-size:16px}
+  .lanes tbody th::before,.lanes tbody th::after{display:none}
+  .lanes td{padding:10px 14px 12px}
+  .lanes td.l-sw{border-bottom:0}
+  .lanes td.l-en{border-left:0;border-top:2px solid var(--navy)}
+  .lanes td.l-en::before{display:none}
+  .lanes td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--navy);margin-bottom:4px}
+}
+@media (max-width:600px){
+  .band{padding:40px 0}
+  .band:first-of-type{padding-top:32px}
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .num{padding:0 0 10px}
+  .parts ol{grid-template-columns:minmax(0,1fr)}
+  .parts li{min-height:0;display:flex;gap:14px;align-items:baseline;padding:12px 14px}
+  .parts li b{font-size:18px;margin:0}
+  .cell{min-height:0;padding:12px 12px 16px}
+  .toc ol{padding:6px 14px 10px}
+  .toc li{grid-template-columns:26px minmax(0,1fr);gap:4px 10px}
+  .toc .src{grid-column:2;justify-self:start}
+  .top .name{font-size:13px}
+}
+</style>
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="name">Premarket Labs</p>
+    <a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="band" aria-labelledby="h-1">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">1</div>
+      <div class="hero">
+        <div>
+          <h1 id="h-1">Software for firms that run security tests on medical devices.</h1>
+          <p>It drafts the test cases, runs the scanners and fuzzers, and drafts the report. Your engineer confirms every finding and signs.</p>
+          <p>Your firm stays the independent tester. The client stays yours.</p>
+          <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
+          <p class="small">We are taking on five testing firms before release. They decide what we build first.</p>
+        </div>
+        <figure class="hero-doc" aria-hidden="true">
+          <div class="doc">
+            <div class="doc-head"><i></i><i></i><i></i></div>
+            <dl>
+              <div><dt>Test</dt><dd class="mono">TC-001</dd></div>
+              <div><dt>Category</dt><dd><span class="lt">A</span> Authentication</dd></div>
+              <div><dt>Test type</dt><dd>Penetration</dd></div>
+              <div><dt>Pass rule</dt><dd>The server refuses a session with no valid login.</dd></div>
+              <div><dt>Fail rule</dt><dd>Any request returns patient data without a login.</dd></div>
+              <div><dt>Result</dt><dd><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></dd></div>
+              <div><dt>Finding</dt><dd><div class="blank"></div></dd></div>
+            </dl>
+          </div>
+          <figcaption class="cap">Sample layout. Example rows, no results shown.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="band tint" aria-labelledby="h-2">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">2</div>
+      <div>
+        <h2 id="h-2">How much of your last device test was writing?</h2>
+        <p>Think about the last test your team ran for an FDA filing. Count the hours that went to the test plan, the test case list, the tool logs and the report.</p>
+        <p>The FDA asks for all of it.</p>
+        <ul class="facts">
+          <li>Since 1 October 2023, the FDA can refuse a device filing that lacks security material (section 524B of the FD&amp;C Act).</li>
+          <li>Its premarket cybersecurity guidance of 3 February 2026 recommends four kinds of testing: security requirements, threat mitigation, vulnerability, and penetration (section V.C).</li>
+          <li>A penetration test report should show five things: who tested and how independent they were, scope, duration, methods, and results.</li>
+          <li>A footnote asks for the name, version and settings of every tool used.</li>
+        </ul>
+        <div class="parts">
+          <p class="cap">FDA guidance, section V.C</p>
+          <ol>
+            <li><b>1</b>Testers and independence</li>
+            <li><b>2</b>Scope</li>
+            <li><b>3</b>Duration</li>
+            <li><b>4</b>Methods</li>
+            <li><b>5</b>Results</li>
+          </ol>
+        </div>
+        <p>Premarket Labs is building software that drafts those documents and runs the tools. Your engineer's hours go to the findings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="band" aria-labelledby="h-3">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">3</div>
+      <div>
+        <h2 id="h-3">The software does the work. Your engineer checks it and signs.</h2>
+        <p>The software writes the first draft of every document and runs every tool. Your engineer's time goes to the findings.</p>
+        <table class="lanes" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader" class="l-sw">Software</th><th scope="col" role="columnheader" class="l-en">Your engineer</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Scope</th><td role="cell" class="l-sw" data-label="Software">Turns an intake form into a scope document</td><td role="cell" class="l-en" data-label="Your engineer">Agrees it with the maker</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Map the device software</th><td role="cell" class="l-sw" data-label="Software">Drafts the map from documents and code: parts, ways in, assets</td><td role="cell" class="l-en" data-label="Your engineer">Corrects it</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Test list</th><td role="cell" class="l-sw" data-label="Software">Drafts tests from the security requirements and the threat model, each with a pass rule and a fail rule</td><td role="cell" class="l-en" data-label="Your engineer">Reviews and adds</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Tool checks</th><td role="cell" class="l-sw" data-label="Software">Runs scanners and fuzzers. Logs each tool's name, version and settings</td><td role="cell" class="l-en" data-label="Your engineer">Skims the results</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Attack</th><td role="cell" class="l-sw" data-label="Software">Reads the code for flaws. Tries attacks on a test copy of the app or server</td><td role="cell" class="l-en" data-label="Your engineer">Confirms each finding is real</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Rating</th><td role="cell" class="l-sw" data-label="Software">Drafts a severity score with reasons</td><td role="cell" class="l-en" data-label="Your engineer">Signs off</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Report</th><td role="cell" class="l-sw" data-label="Software">Builds it, with every finding linked to its test</td><td role="cell" class="l-en" data-label="Your engineer">Edits and signs</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Retest</th><td role="cell" class="l-sw" data-label="Software">Reruns the failed tests on the fixed build</td><td role="cell" class="l-en" data-label="Your engineer">Confirms</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Each new release</th><td role="cell" class="l-sw" data-label="Software">Reruns everything</td><td role="cell" class="l-en" data-label="Your engineer">Reviews what changed</td></tr>
+          </tbody>
+        </table>
+        <p class="stamp">No finding reaches a report until a person has confirmed it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="band tint" aria-labelledby="h-4">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">4</div>
+      <div>
+        <h2 id="h-4">You keep the client, the independence and the signature.</h2>
+        <ul class="keep">
+          <li><strong>The client.</strong> The device maker hires your firm. We work for you.</li>
+          <li><strong>The independence.</strong> Your firm is the tester named in the report.</li>
+          <li><strong>The signature.</strong> Your engineer confirms the findings and signs.</li>
+        </ul>
+        <p>We are a tool your firm uses. The FDA guidance asks testers to list each tool's name, version and settings. That list is where we appear in your report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="band" aria-labelledby="h-5">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">5</div>
+      <div>
+        <h2 id="h-5">You hand your client four things.</h2>
+        <table class="filing">
+          <thead><tr><th scope="col">Document</th><th scope="col">What it holds</th></tr></thead>
+          <tbody>
+            <tr><td>Test plan</td><td>What is tested and the exact version. What is left out, with a reason. Who tests. Dates. Tools</td></tr>
+            <tr><td>Test case list</td><td>Every test, pass or fail, with proof. Each test is filed under one of the FDA's eight control categories</td></tr>
+            <tr><td>Test report</td><td>Laid out on the FDA's five parts. One page per finding, with steps to reproduce. Coverage by category. Retest results</td></tr>
+            <tr><td>Data files</td><td>Test cases and findings as data. The report is generated from them, so the numbers match</td></tr>
+          </tbody>
+        </table>
+
+        <p style="margin-top:32px">The eight control categories, in the order the FDA lists them in guidance Appendix 1 and on its filing form:</p>
+        <div class="grid">
+          <div class="cell"><b>A</b><span>Authentication</span></div>
+          <div class="cell"><b>B</b><span>Authorization</span></div>
+          <div class="cell"><b>C</b><span>Cryptography</span></div>
+          <div class="cell"><b>D</b><span>Code, data and execution integrity</span></div>
+          <div class="cell"><b>E</b><span>Confidentiality</span></div>
+          <div class="cell"><b>F</b><span>Event detection and logging</span></div>
+          <div class="cell"><b>G</b><span>Resiliency and recovery</span></div>
+          <div class="cell"><b>H</b><span>Firmware and software updates</span></div>
+        </div>
+
+        <figure class="sample" style="margin-left:0;margin-right:0">
+          <figcaption class="cap">Sample layout. Example rows, no results shown.</figcaption>
+          <div class="doc">
+            <div class="doc-head" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="scroll" tabindex="0" role="region" aria-label="Test case list sample">
+              <table class="tc">
+                <thead>
+                  <tr><th scope="col">Test</th><th scope="col" class="w-cat">Category</th><th scope="col" class="w-type">Test type</th><th scope="col" class="w-rule">Pass rule</th><th scope="col" class="w-rule">Fail rule</th><th scope="col" class="w-res">Result</th><th scope="col" class="w-find">Finding</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>TC-001</td><td><span class="lt">A</span> Authentication</td><td>Penetration</td><td>The server refuses a session with no valid login.</td><td>Any request returns patient data without a login.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
+                  <tr><td>TC-002</td><td><span class="lt">C</span> Cryptography</td><td>Vulnerability</td><td>No hardcoded keys or default passwords in the build.</td><td>Any key or password is found in the code or the image.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
+                  <tr><td>TC-003</td><td><span class="lt">H</span> Firmware and software updates</td><td>Threat mitigation</td><td>An update with a bad signature is rejected.</td><td>The device installs an unsigned update.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="sample toc" style="margin-left:0;margin-right:0">
+          <figcaption class="cap">Sample layout. Report contents.</figcaption>
+          <div class="doc">
+            <div class="doc-head" aria-hidden="true"><i></i><i></i><i></i></div>
+            <ol>
+              <li><span class="n">1</span><span>Summary</span></li>
+              <li><span class="n">2</span><span>Testers</span><span class="src">V.C part 1</span></li>
+              <li><span class="n">3</span><span>Scope</span><span class="src">V.C part 2</span></li>
+              <li><span class="n">4</span><span>Duration</span><span class="src">V.C part 3</span></li>
+              <li><span class="n">5</span><span>Methods</span><span class="src">V.C part 4</span></li>
+              <li><span class="n">6</span><span>Vulnerability testing detail</span></li>
+              <li><span class="n">7</span><span>Findings</span><span class="src">V.C part 5</span></li>
+              <li><span class="n">8</span><span>Coverage by category, A to H</span></li>
+              <li><span class="n">9</span><span>Traceability: threat, test, finding</span></li>
+              <li><span class="n">10</span><span>Retest results</span></li>
+            </ol>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="band tint" aria-labelledby="h-6">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">6</div>
+      <div>
+        <h2 id="h-6">Who this is for.</h2>
+        <div class="fit">
+          <div class="yes">
+            <p><strong>It fits</strong> a firm that tests device software with its own engineers and wants those engineers on findings.</p>
+          </div>
+          <div class="no">
+            <p><strong>It does not fit</strong> if:</p>
+            <ul>
+              <li>You hand your testing to another firm.</li>
+              <li>Your work is hardware, ports and radios. The software covers software. Bench work stays with your team.</li>
+              <li>You want a tool that signs off on its own. A person confirms every finding here.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="band" aria-labelledby="h-7">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">7</div>
+      <div>
+        <h2 id="h-7">Why we are asking you.</h2>
+        <p>You run these tests. You know which steps eat the hours and which ones the FDA questions.</p>
+        <p>So we are building this with five testing firms. Those firms set the order we build in, and they get it first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="band tint" aria-labelledby="h-8">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">8</div>
+      <div>
+        <h2 id="h-8">If you make devices.</h2>
+        <p>This software is for the firms that test, and your testing firm stays the name on your report.</p>
+        <p>We would like 15 minutes with you. We want to hear how you bought your last security test: who you hired, how long you waited, and what the FDA asked about it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="band" id="call" aria-labelledby="h-9">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num">9</div>
+      <div>
+        <h2 id="h-9">Here is what happens when you book.</h2>
+        <ol class="next">
+          <li><b>1</b><span>You pick a 15-minute slot.</span></li>
+          <li><b>2</b><span>We ask where the hours go in your tests, step by step.</span></li>
+          <li><b>3</b><span>You tell us what you would change in the steps above.</span></li>
+          <li><b>4</b><span>You leave with our test checklist: the FDA's Appendix 1 split into 71 checks, sorted under categories A to H. It is yours to keep.</span></li>
+        </ol>
+        <p class="nodemo">There is no demo and nothing to sign.</p>
+        <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
+        <p class="ps">P.S. If a call is too much this week, reply to the email that brought you here with one line: which step of a test takes your engineers the longest. We read every answer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><p>Premarket Labs</p></div>
+</footer>
+
+</body>
+</html>
