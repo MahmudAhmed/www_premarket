@@ -221,6 +221,58 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
   .toc .src{grid-column:2;justify-self:start}
   .top .name{font-size:13px}
 }
+/* Live test animation */
+.lv{transition:opacity .45s ease}
+.lv.fade{opacity:0}
+.feed{background:var(--tint);border:1px solid var(--rule);border-radius:2px;margin:0 0 10px;padding:8px 12px 10px;font-family:var(--mono);font-size:11.5px}
+.feed-h{display:flex;align-items:center;gap:7px;color:var(--navy);font-weight:500;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--rule)}
+.feed-h b{width:6px;height:6px;border-radius:50%;background:var(--navy);animation:lvdot 1.6s ease-in-out infinite}
+.feed-h span{margin-left:auto;color:var(--muted);font-weight:400}
+@keyframes lvdot{50%{opacity:.25}}
+.feed-v{position:relative;height:72px;overflow:hidden}
+.feed ol{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;bottom:0;transition:transform .35s ease}
+.feed li{height:18px;line-height:18px;white-space:nowrap;overflow:hidden;color:var(--ink);animation:lvin .35s ease both}
+.feed li em{font-style:normal;color:var(--navy);display:inline-block;width:8.5ch}
+.feed li.hit{color:#b3382c;font-weight:500}
+.feed li.hit em{color:#b3382c}
+@keyframes lvin{from{opacity:0}}
+.hero-doc .lv .doc-head{padding:11px 18px}
+.hero-doc .lv dl div{padding:6px 0}
+.hero-doc .cb{position:relative;transition:border-color .2s}
+.hero-doc .cb.on{border-color:#b3382c}
+.hero-doc .cb.on::after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #b3382c;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.lv .fnd{min-height:19px}
+.lv .fnd.typing::after{content:"";display:inline-block;width:1px;height:13px;background:var(--ink);vertical-align:-2px;margin-left:1px}
+.lv .proof{height:26px}
+.stampx{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--navy);border-radius:2px;padding:2px 8px;white-space:nowrap;transform:rotate(-2deg);visibility:hidden}
+.stampx.on{visibility:visible;animation:lvstamp .5s cubic-bezier(.3,.7,.4,1) both}
+@keyframes lvstamp{0%{opacity:0;transform:rotate(-6deg) scale(1.35)}60%{opacity:1;transform:rotate(-1.5deg) scale(.96)}100%{transform:rotate(-2deg) scale(1)}}
+.proofrow{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;margin:36px 0 8px}
+.proofrow .hero-doc{margin:0}
+.proofrow .stamp{margin-top:0}
+@media (max-width:900px){.proofrow{grid-template-columns:minmax(0,1fr);gap:24px}.proofrow .hero-doc{max-width:380px}}
+@media (max-width:600px){
+  .feed{font-size:11px;padding:7px 12px 8px}
+  .feed-h{padding-bottom:5px;margin-bottom:4px}
+  .hero-doc .lv .doc-head{display:none}
+  .hero-doc .lv dl{padding:2px 16px 8px}
+  .hero-doc .lv dl div{grid-template-columns:68px minmax(0,1fr)}
+  .hero-doc figcaption{margin-top:10px}
+}
+/* dark closing band */
+.band.dark-band{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 15% 100%,#3d68ad 0%,#1f3a68 42%,#0e1c36 100%)}
+.dark-band::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.3;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dark-band>.wrap{position:relative;z-index:2}
+.dark-band .sec{border-top-color:rgba(185,205,240,.35)}
+.dark-band .num{color:#b9cdf0}
+.dark-band h2{color:#fff}
+.dark-band p,.dark-band ol.next span{color:rgba(255,255,255,.9)}
+.dark-band ol.next li{border-color:rgba(185,205,240,.25)}
+.dark-band ol.next b{border-color:rgba(255,255,255,.7);color:#fff}
+.dark-band .btn{background:#fff;color:var(--navy)}
+.dark-band .btn:hover{background:#dde7f6}
+.dark-band a:focus-visible{outline-color:#fff}
+.dark-band p.ps{background:rgba(255,255,255,.07);border-left-color:rgba(185,205,240,.45);color:#c9d8f2}
 .fold>summary{display:none}
 @media (max-width:700px){
 .fold>summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--rule);padding:13px 16px;margin:8px 0 16px;list-style:none}
@@ -503,8 +555,83 @@ setRun();
           </tbody>
         </table>
         </details>
-        <p class="stamp">No finding reaches your report until a person has reproduced it.</p>
-        <p>We work inside your team for the length of the test: in your code, in your test environment, and on your engineers' calls.</p>
+        <div class="proofrow">
+          <div>
+            <p class="stamp">No finding reaches your report until a person has reproduced it.</p>
+            <p>We work inside your team for the length of the test: in your code, in your test environment, and on your engineers' calls.</p>
+          </div>
+          <figure class="hero-doc" aria-hidden="true">
+          <div class="lv" id="lv">
+            <div class="feed">
+              <div class="feed-h"><b></b>Agents<span>test copy</span></div>
+              <div class="feed-v"><ol id="lv-feed">
+                <li><em>agent 4</em>reading device API</li>
+                <li><em>agent 1</em>update: old version, rejected</li>
+                <li class="hit"><em>agent 2</em>login: no token, data returned</li>
+                <li><em>agent 3</em>app logs: no secrets found</li>
+              </ol></div>
+            </div>
+            <div class="doc">
+              <div class="doc-head"><i></i><i></i><i></i></div>
+              <dl>
+                <div><dt>Test</dt><dd class="mono">TC-001</dd></div>
+                <div><dt>Category</dt><dd><span class="lt">A</span> Authentication</dd></div>
+                <div><dt>Pass rule</dt><dd>The server refuses a session with no valid login.</dd></div>
+                <div><dt>Fail rule</dt><dd>Any request returns patient data without a login.</dd></div>
+                <div><dt>Result</dt><dd><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb on" id="lv-fail"></span>Fail</span></span></dd></div>
+                <div><dt>Finding</dt><dd class="fnd" id="lv-find">Patient data returned without a login.</dd></div>
+                <div><dt>Proof</dt><dd class="proof"><span class="stampx on" id="lv-stamp">Reproduced by engineer</span></dd></div>
+              </dl>
+            </div>
+          </div>
+          <figcaption class="cap">Sample test case. Example data.</figcaption>
+          <script>
+          (function(){
+            var root=document.getElementById("lv"),feed=document.getElementById("lv-feed"),fail=document.getElementById("lv-fail"),
+                find=document.getElementById("lv-find"),stamp=document.getElementById("lv-stamp");
+            if(!root||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+            var LINES=[["agent 1","reading update handler"],["agent 3","update: unsigned file, rejected"],["agent 2","login: expired token, refused"],
+                       ["agent 4","reading device API"],["agent 1","update: old version, rejected"],["agent 2","login: no token, data returned",1],
+                       ["agent 3","app logs: no secrets found"]];
+            var TEXT="Patient data returned without a login.";
+            var steps=[],t=300;
+            function at(ms,fn){steps.push({t:ms,fn:fn})}
+            at(0,reset);
+            LINES.forEach(function(l,i){at(t+i*750,function(){add(l)})});
+            var hit=t+5*750;
+            at(hit+450,function(){fail.classList.add("on")});
+            at(hit+800,function(){find.classList.add("typing")});
+            for(var c=1;c<=TEXT.length;c++)(function(n){at(hit+800+n*32,function(){find.textContent=TEXT.slice(0,n)})})(c);
+            var typed=hit+800+TEXT.length*32;
+            at(typed+150,function(){find.classList.remove("typing")});
+            at(typed+700,function(){stamp.classList.add("on")});
+            var end=typed+700+2600;
+            at(end,function(){root.classList.add("fade")});
+            at(end+500,function(){});
+            steps.sort(function(a,b){return a.t-b.t});
+            function reset(){feed.innerHTML="";fail.classList.remove("on");find.textContent="";find.classList.remove("typing");stamp.classList.remove("on");root.classList.remove("fade")}
+            function add(l){
+              var li=document.createElement("li");
+              li.innerHTML="<em>"+l[0]+"</em>"+l[1];if(l[2])li.className="hit";
+              feed.appendChild(li);
+              while(feed.children.length>5)feed.removeChild(feed.firstChild);
+              feed.style.transition="none";feed.style.transform="translateY(18px)";
+              feed.offsetHeight;feed.style.transition="";feed.style.transform="";
+            }
+            var i=0,last=0,timer=null,visible=false;
+            function next(){
+              var s=steps[i];s.fn();last=s.t;i++;
+              if(i>=steps.length){i=0;last=0}
+              schedule();
+            }
+            function schedule(){clearTimeout(timer);timer=setTimeout(next,Math.max(0,steps[i].t-last))}
+            function update(){var run=visible&&!document.hidden;if(run&&!timer)schedule();if(!run){clearTimeout(timer);timer=null}}
+            new IntersectionObserver(function(e){visible=e[0].isIntersecting;update()}).observe(root);
+            document.addEventListener("visibilitychange",update);
+          })();
+          </script>
+        </figure>
+        </div>
       </div>
     </div>
   </div>
@@ -662,7 +789,7 @@ setRun();
 </section>
 
 <!-- 9 -->
-<section class="band" id="call" aria-labelledby="h-9">
+<section class="band dark-band" id="call" aria-labelledby="h-9">
   <div class="wrap">
     <div class="sec">
       <div class="num">9</div>
