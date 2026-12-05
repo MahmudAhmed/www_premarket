@@ -135,7 +135,7 @@ table.tc{border-collapse:collapse;width:100%;min-width:780px;font-size:13.5px;li
 .toc .src{font-family:var(--mono);font-size:12px;color:var(--navy);background:var(--tint);border:1px solid var(--rule);padding:1px 7px;white-space:nowrap}
 
 /* 6. Fit */
-.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:8px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:8px}
 .fit > div{background:#fff;border:1px solid var(--rule);padding:20px 22px 8px}
 .fit .yes{border-top:3px solid var(--navy)}
 .fit .no{border-top:3px solid #7a8396}
@@ -410,20 +410,28 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
     <div class="sec">
       <div class="num">6</div>
       <div>
-        <h2 id="h-6">Who this is for.</h2>
+        <h2 id="h-6">Who we take on, and what we will not do.</h2>
         <div class="fit">
           <div class="yes">
-            <p><strong>It fits</strong> a device team whose risk sits in software: an app, a cloud service, an API, an update path, or a device that is all software.</p>
+            <p><strong>We test software.</strong> We are a fit if your product is, or has, any of these:</p>
+            <ul>
+              <li>Software with no hardware, such as AI that reads X-rays</li>
+              <li>A phone app or a web app</li>
+              <li>A cloud service or an API</li>
+              <li>Software updates sent to devices already in use</li>
+            </ul>
           </div>
           <div class="no">
-            <p><strong>It does not fit</strong> if:</p>
+            <p><strong>What we will not do:</strong></p>
             <ul>
-              <li>Your main risk is in hardware, ports or radios. We test software. Bench work needs a hardware lab.</li>
-              <li>You want a scan and a certificate. We attack the system and report what we find.</li>
-              <li>Your filing date is next week. A real test needs time to run and time for you to fix what it finds.</li>
+              <li>Hand you a scan and call it a test.</li>
+              <li>Leave a finding out of the report because it is awkward.</li>
+              <li>Test hardware. Ports, chips and radios need a bench lab, and we will say so on the first call.</li>
             </ul>
           </div>
         </div>
+        <p style="margin-top:24px">Filing soon? Tell us your date on the call. We will tell you straight whether a real test fits in the time.</p>
+        <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
       </div>
     </div>
   </div>
