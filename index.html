@@ -195,6 +195,13 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
   .toc .src{grid-column:2;justify-self:start}
   .top .name{font-size:13px}
 }
+.fold>summary{display:none}
+@media (max-width:700px){
+.fold>summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--rule);padding:13px 16px;margin:8px 0 16px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-family:var(--mono)}
+.fold[open]>summary::after{content:"\2212"}
+}
 </style>
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
@@ -233,12 +240,11 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
       <div class="num">1</div>
       <div class="hero">
         <div>
-          <p class="label" style="text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin-bottom:16px">Penetration testing for FDA medical device filings</p>
+          <p class="label" style="text-transform:uppercase;letter-spacing:.07em;font-size:14px;font-weight:600;margin-bottom:18px">Penetration testing for FDA filings</p>
           <h1 id="h-1">We attack your medical device before anyone else does.</h1>
-          <p>A team of AI agents and a security engineer break into your app, your cloud and your update path the way an attacker would.</p>
-          <p>You get every flaw we find, the steps to reproduce it, and a test report laid out on the five parts the FDA's guidance asks for.</p>
+          <p>AI agents and a security engineer break into your software the way an attacker would. You get every flaw in time to fix it, and a test report built for your FDA filing.</p>
           <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
-          <p class="small">The engineer who scopes your test runs it and signs it.</p>
+          <p class="small">Scoped, run and signed by one engineer.</p>
         </div>
         <figure class="hero-doc" aria-hidden="true">
           <div class="doc">
@@ -299,6 +305,7 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
         <h2 id="h-3">How we test: AI agents find the ways in. An engineer proves each one.</h2>
         <p>We point a team of AI agents at a test copy of your system. They all work at once, each on a different way in. One reads the code line by line. One goes after the login. One tries to push a fake update.</p>
         <p>Our engineer takes every lead they turn up and attacks it by hand.</p>
+        <details class="fold" open><summary>See the seven steps</summary>
         <table class="lanes" role="table">
           <thead role="rowgroup">
             <tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader" class="l-sw">What we do</th><th scope="col" role="columnheader" class="l-en">What you get</th></tr>
@@ -313,6 +320,7 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
             <tr role="row"><th scope="row" role="rowheader">Retest</th><td role="cell" class="l-sw" data-label="What we do">We rerun the failed tests on your fixed build</td><td role="cell" class="l-en" data-label="What you get">Retest results, added to the report</td></tr>
           </tbody>
         </table>
+        </details>
         <p class="stamp">No finding reaches your report until a person has reproduced it.</p>
         <p>We work inside your team for the length of the test: in your code, in your test environment, and on your engineers' calls.</p>
       </div>
@@ -327,6 +335,8 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
       <div class="num">4</div>
       <div>
         <h2 id="h-4">You file with four documents.</h2>
+        <p>A test plan, a test case list, a test report, and the data files behind them.</p>
+        <details class="fold" open><summary>See what is in each document</summary>
         <table class="filing">
           <thead><tr><th scope="col">Document</th><th scope="col">What it holds</th></tr></thead>
           <tbody>
@@ -337,6 +347,8 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
           </tbody>
         </table>
 
+        </details>
+        <details class="fold" open><summary>See the categories and samples</summary>
         <p style="margin-top:32px">The eight control categories, in the order the FDA lists them in guidance Appendix 1 and on its filing form:</p>
         <div class="grid">
           <div class="cell"><b>A</b><span>Authentication</span></div>
@@ -386,6 +398,8 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
             </ol>
           </div>
         </figure>
+</details>
+        <script>if(window.matchMedia("(max-width:700px)").matches)document.querySelectorAll("details.fold").forEach(function(d){d.open=false})</script>
       </div>
     </div>
   </div>
