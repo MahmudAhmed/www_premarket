@@ -194,6 +194,22 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0}
 </style>
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+(function(){
+  var s=document.createElement('script');s.async=true;
+  s.src='https://us-assets.i.posthog.com/static/array.js';
+  s.onload=function(){
+    if(!window.posthog||!posthog.init)return;
+    posthog.init('phc_uBFipmiVK76FagcfpWWPgGTMYDDtLm54xWfuboqbs2xu',{api_host:'https://us.i.posthog.com',persistence:'memory'});
+    var r=new URLSearchParams(location.search).get('r');
+    if(r)posthog.register({ref:r});
+    window.addEventListener('message',function(e){
+      if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled')posthog.capture('call_booked');
+    });
+  };
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 
