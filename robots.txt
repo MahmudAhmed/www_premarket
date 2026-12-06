@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://premarket.momomoon.ai/sitemap.xml
+Sitemap: https://premarketlabs.org/sitemap.xml
