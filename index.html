@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Premarket Labs: penetration testing for FDA medical device filings</title>
-<meta name="description" content="Penetration testing for FDA medical device filings. AI agents and a security engineer break into your software the way an attacker would. You get every flaw in time to fix it, and a test report built for your filing.">
+<meta name="description" content="Penetration testing for FDA medical device filings. A swarm of AI agents and a security engineer break into your software the way an attacker would. You get every flaw we find in time to fix it, and a test report built for your filing.">
 <link rel="canonical" href="https://premarketlabs.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Premarket Labs">
 <meta property="og:url" content="https://premarketlabs.org/">
 <meta property="og:title" content="We attack your medical device before anyone else does.">
-<meta property="og:description" content="Penetration testing for FDA filings, by AI agents and a security engineer. You get every flaw in time to fix it, and a test report built for your filing.">
+<meta property="og:description" content="Penetration testing for FDA filings, by a swarm of AI agents and a security engineer. You get every flaw we find in time to fix it, and a test report built for your filing.">
 <meta property="og:image" content="https://premarketlabs.org/og.jpg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="945">
@@ -48,7 +48,7 @@ a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--navy);outline-o
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .top .name{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--navy);margin:0;display:flex;align-items:center;gap:9px}
 .top .name svg{width:22px;height:22px;flex:none}
-.top .btn{margin:0;padding:8px 14px;font-size:14px}
+.top .btn{margin:0;padding:11px 14px;font-size:14px}
 section[id],.band{scroll-margin-top:72px}
 
 /* Bands and numbered sections */
@@ -59,8 +59,8 @@ section[id],.band{scroll-margin-top:72px}
 .band:first-of-type .sec{border-top:0;padding-top:0}
 .num{font-family:var(--mono);font-size:14px;color:var(--navy);padding-top:6px}
 .label{font-family:var(--mono);font-size:14px;color:var(--navy);margin:0 0 20px}
-h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 22px;max-width:20ch}
-h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0 0 20px;max-width:30ch}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 22px;max-width:20ch;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0 0 20px;max-width:30ch;text-wrap:balance}
 p{margin:0 0 14px;max-width:62ch}
 .small{font-size:15px;color:var(--muted)}
 .cap{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0 0 10px;max-width:none}
@@ -175,7 +175,7 @@ ol.next{list-style:none;margin:8px 0 28px;padding:0;max-width:66ch}
 ol.next li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
 ol.next li:last-child{border-bottom:1px solid var(--rule)}
 ol.next b{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--navy);font-family:var(--mono);font-weight:500;font-size:15px;color:var(--navy)}
-ol.next span{padding-top:5px}
+ol.next span{padding-top:5px;text-wrap:pretty}
 .nodemo{font-size:18px;font-weight:500}
 .ps{margin-top:32px;max-width:62ch;background:var(--tint);border-left:3px solid var(--rule);padding:14px 18px;font-size:15px;color:var(--muted)}
 
@@ -252,11 +252,13 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
 .proofrow .stamp{margin-top:0}
 @media (max-width:900px){.proofrow{grid-template-columns:minmax(0,1fr);gap:24px}.proofrow .hero-doc{max-width:380px}}
 @media (max-width:600px){
-  .feed{font-size:11px;padding:7px 12px 8px}
+  .feed{font-size:12.5px;padding:7px 12px 8px}
+  .hero-doc dt{font-size:12.5px}
+  .stampx{font-size:12px}
   .feed-h{padding-bottom:5px;margin-bottom:4px}
   .hero-doc .lv .doc-head{display:none}
   .hero-doc .lv dl{padding:2px 16px 8px}
-  .hero-doc .lv dl div{grid-template-columns:68px minmax(0,1fr)}
+  .hero-doc .lv dl div{grid-template-columns:78px minmax(0,1fr)}
   .hero-doc figcaption{margin-top:10px}
 }
 /* dark closing band */
@@ -274,6 +276,11 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
 .dark-band a:focus-visible{outline-color:#fff}
 .dark-band p.ps{background:rgba(255,255,255,.07);border-left-color:rgba(185,205,240,.45);color:#c9d8f2}
 .fold>summary{display:none}
+.fold.all>summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--rule);padding:13px 16px;margin:8px 0 16px;list-style:none;max-width:420px}
+.fold.all>summary::-webkit-details-marker{display:none}
+.fold.all>summary::after{content:"+";font-family:var(--mono)}
+.fold.all[open]>summary::after{content:"\2212"}
+.stamp p{margin-bottom:10px}
 @media (max-width:700px){
 .fold>summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--rule);padding:13px 16px;margin:8px 0 16px;list-style:none}
 .fold>summary::-webkit-details-marker{display:none}
@@ -287,6 +294,7 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
 }
 @media (max-width:600px){
   .band.hero-band{padding:32px 0 16px}
+  .swarm-slot{min-height:170px}
   .hero-band p.hero-credit{text-align:center;margin-top:12px;padding-top:12px;font-family:inherit;text-wrap:balance;font-size:13px;line-height:1.45}
 }
 </style>
@@ -330,14 +338,14 @@ footer p{font-family:var(--mono);font-size:13px;color:var(--navy);margin:0;text-
         <div class="hero-text">
           <p class="label" style="text-transform:uppercase;letter-spacing:.07em;font-size:14px;font-weight:600;margin-bottom:18px">Penetration testing for FDA filings</p>
           <h1 id="h-1">We attack your medical device before anyone else does.</h1>
-          <p>AI agents and a security engineer break into your software the way an attacker would. You get every flaw in time to fix it, and a test report built for your FDA filing.</p>
+          <p>A swarm of AI agents and a security engineer break into your software the way an attacker would. You get every flaw we find in time to fix it, and a test report built for your FDA filing.</p>
           <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
           <p class="small">You leave with our 71-check test list, built from FDA guidance. Nothing to sign.</p>
         </div>
         <div class="swarm-slot" aria-hidden="true"></div>
       </div>
     </div>
-    <p class="hero-credit">Run by engineers who built AI and security systems at Amazon and Meta</p>
+    <p class="hero-credit">Run by engineers who have built AI and security systems at Amazon and Meta</p>
   </div>
 <script>
 (function(){
@@ -500,65 +508,16 @@ setRun();
 </script>
 </section>
 
-<!-- 2 -->
-<section class="band tint" aria-labelledby="h-2">
+<section class="band" aria-labelledby="h-card">
   <div class="wrap">
     <div class="sec">
-      <div class="num">2</div>
+      <div class="num"></div>
       <div>
-        <h2 id="h-2">When did you last watch someone try to break your device?</h2>
-        <p>A scanner checks your software against a list of known flaws. An attacker starts where the list ends. They read your code, find two small mistakes, and join them into a way in.</p>
-        <p>The FDA's guidance asks for both. The second is the one that finds what a scanner cannot.</p>
-        <ul class="facts">
-          <li>Since 1 October 2023, the FDA can refuse a device filing that lacks security material (section 524B of the FD&amp;C Act).</li>
-          <li>Its premarket cybersecurity guidance of 3 February 2026 recommends four kinds of testing: security requirements, threat mitigation, vulnerability, and penetration (section V.C).</li>
-          <li>A penetration test report should show five things: who tested and how independent they were, scope, duration, methods, and results.</li>
-        </ul>
-        <div class="parts">
-          <p class="cap">FDA guidance, section V.C</p>
-          <ol>
-            <li><b>1</b>Testers and independence</li>
-            <li><b>2</b>Scope</li>
-            <li><b>3</b>Duration</li>
-            <li><b>4</b>Methods</li>
-            <li><b>5</b>Results</li>
-          </ol>
-        </div>
-        <p>An attacker today has AI tools. Your tester should have them too.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3 -->
-<section class="band" aria-labelledby="h-3">
-  <div class="wrap">
-    <div class="sec">
-      <div class="num">3</div>
-      <div>
-        <h2 id="h-3">How we test: AI agents find the ways in. An engineer proves each one.</h2>
-        <p>We point a team of AI agents at a test copy of your system. They all work at once, each on a different way in. One reads the code line by line. One goes after the login. One tries to push a fake update.</p>
-        <p>Our engineer takes every lead they turn up and attacks it by hand.</p>
-        <details class="fold" open><summary>See the seven steps</summary>
-        <table class="lanes" role="table">
-          <thead role="rowgroup">
-            <tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader" class="l-sw">What we do</th><th scope="col" role="columnheader" class="l-en">What you get</th></tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th scope="row" role="rowheader">Scope</th><td role="cell" class="l-sw" data-label="What we do">One call with your engineers. We agree what is tested, the exact version, and what is left out</td><td role="cell" class="l-en" data-label="What you get">A signed scope document</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Map</th><td role="cell" class="l-sw" data-label="What we do">We map your software from your documents, code and parts list (SBOM): parts, ways in, assets</td><td role="cell" class="l-en" data-label="What you get">The map, for you to correct</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Test list</th><td role="cell" class="l-sw" data-label="What we do">We write every test before the run, each with a pass rule and a fail rule</td><td role="cell" class="l-en" data-label="What you get">The list, for you to review</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Attack</th><td role="cell" class="l-sw" data-label="What we do">AI agents first, then attacks by hand on a test copy of your app or server</td><td role="cell" class="l-en" data-label="What you get">Word of any serious flaw the day we confirm it</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Report</th><td role="cell" class="l-sw" data-label="What we do">We write up every finding with a severity score and the reasons for it</td><td role="cell" class="l-en" data-label="What you get">The test plan, test case list, report and data files</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Fix</th><td role="cell" class="l-sw" data-label="What we do">We walk your engineers through each finding</td><td role="cell" class="l-en" data-label="What you get">A call, with the steps to reproduce on screen</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Retest</th><td role="cell" class="l-sw" data-label="What we do">We rerun the failed tests on your fixed build</td><td role="cell" class="l-en" data-label="What you get">Retest results, added to the report</td></tr>
-          </tbody>
-        </table>
-        </details>
-        <div class="proofrow">
+        <div class="proofrow" style="margin:0;align-items:start">
           <div>
-            <p class="stamp">No finding reaches your report until a person has reproduced it.</p>
-            <p>We work inside your team for the length of the test: in your code, in your test environment, and on your engineers' calls.</p>
+            <h2 id="h-card">No finding reaches your report until a person has reproduced it.</h2>
+            <p>Here is one test, start to finish. The swarm finds a way in. Our engineer does it again by hand. Then it goes in your report, with the steps to repeat it.</p>
+            <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
           </div>
           <figure class="hero-doc" aria-hidden="true">
           <div class="lv" id="lv">
@@ -594,22 +553,21 @@ setRun();
                        ["agent 4","reading device API"],["agent 1","update: old version, rejected"],["agent 2","login: no token, data returned",1],
                        ["agent 3","app logs: no secrets found"]];
             var TEXT="Patient data returned without a login.";
-            var steps=[],t=300;
+            var steps=[],t=3400;
             function at(ms,fn){steps.push({t:ms,fn:fn})}
-            at(0,reset);
-            LINES.forEach(function(l,i){at(t+i*750,function(){add(l)})});
-            var hit=t+5*750;
+            at(2600,function(){root.classList.add("fade")});
+            at(3100,reset);
+            LINES.forEach(function(l,i){at(t+i*600,function(){add(l)})});
+            var hit=t+5*600;
             at(hit+450,function(){fail.classList.add("on")});
             at(hit+800,function(){find.classList.add("typing")});
             for(var c=1;c<=TEXT.length;c++)(function(n){at(hit+800+n*32,function(){find.textContent=TEXT.slice(0,n)})})(c);
             var typed=hit+800+TEXT.length*32;
             at(typed+150,function(){find.classList.remove("typing")});
             at(typed+700,function(){stamp.classList.add("on")});
-            var end=typed+700+2600;
-            at(end,function(){root.classList.add("fade")});
-            at(end+500,function(){});
+            at(typed+4100,function(){});
             steps.sort(function(a,b){return a.t-b.t});
-            function reset(){feed.innerHTML="";fail.classList.remove("on");find.textContent="";find.classList.remove("typing");stamp.classList.remove("on");root.classList.remove("fade")}
+            function reset(){[].forEach.call(feed.children,function(li){li.className=""});fail.classList.remove("on");find.textContent="";find.classList.remove("typing");stamp.classList.remove("on");root.classList.remove("fade")}
             function add(l){
               var li=document.createElement("li");
               li.innerHTML="<em>"+l[0]+"</em>"+l[1];if(l[2])li.className="hit";
@@ -637,15 +595,64 @@ setRun();
   </div>
 </section>
 
-<!-- 4 -->
-<section class="band tint" aria-labelledby="h-4">
+<section class="band tint" aria-labelledby="h-fda">
   <div class="wrap">
     <div class="sec">
-      <div class="num">4</div>
+      <div class="num"></div>
       <div>
-        <h2 id="h-4">You file with four documents.</h2>
-        <p>A test plan, a test case list, a test report, and the data files behind them.</p>
-        <details class="fold" open><summary>See what is in each document</summary>
+        <h2 id="h-fda">How a real attacker gets in.</h2>
+        <p>A scanner looks for flaws that are already on a public list.</p>
+        <p>The person who breaks into your software will not stop there. They will try your login, your API and your updates by hand. When they find one small hole, they use it to reach the next one.</p>
+        <p>Now they have AI helping them.</p>
+        <p style="margin-bottom:0">We test your software the same way they would attack it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num"></div>
+      <div>
+        <h2 id="h-how">A swarm of AI agents finds the ways in. An engineer proves each one.</h2>
+        <p>We point the swarm at a test copy of your software. Every agent works at the same time, each on a different way in. One reads your code line by line. One goes after the login. One tries to push a fake update.</p>
+        <p>When an agent finds something, our engineer attacks it by hand. What holds up goes in your report.</p>
+        <p>You hear about any serious flaw the day we confirm it.</p>
+        <details class="fold" open><summary>See the seven steps</summary>
+        <table class="lanes" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader" class="l-sw">What we do</th><th scope="col" role="columnheader" class="l-en">What you get</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Scope</th><td role="cell" class="l-sw" data-label="What we do">One call with your engineers. We agree what is tested, the exact version, and what is left out</td><td role="cell" class="l-en" data-label="What you get">A signed scope document</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Map</th><td role="cell" class="l-sw" data-label="What we do">We map your software from your documents, code and parts list (SBOM)</td><td role="cell" class="l-en" data-label="What you get">A map of your software: its parts, its ways in, and what needs protecting</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Test list</th><td role="cell" class="l-sw" data-label="What we do">We write every test before the run, each with a pass rule and a fail rule</td><td role="cell" class="l-en" data-label="What you get">The full test list, before we run a single test</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Attack</th><td role="cell" class="l-sw" data-label="What we do">The swarm first, then attacks by hand on a test copy of your app or server</td><td role="cell" class="l-en" data-label="What you get">A message the day we confirm any serious flaw</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Report</th><td role="cell" class="l-sw" data-label="What we do">We write up every finding with a severity score and the reasons for it</td><td role="cell" class="l-en" data-label="What you get">Four documents: test plan, test case list, test report and data files</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Fix</th><td role="cell" class="l-sw" data-label="What we do">We walk your engineers through each finding</td><td role="cell" class="l-en" data-label="What you get">A call, with the steps to reproduce on screen</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Retest</th><td role="cell" class="l-sw" data-label="What we do">We rerun the failed tests on your fixed build</td><td role="cell" class="l-en" data-label="What you get">Retest results, added to the report</td></tr>
+          </tbody>
+        </table>
+        </details>
+        <p>We work in your code and your test environment, and we join your engineers' calls. We stay outside your development team, and the report says so.</p>
+        <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="h-docs">
+  <div class="wrap">
+    <div class="sec">
+      <div class="num"></div>
+      <div>
+        <h2 id="h-docs">What goes in your FDA file.</h2>
+        <p>You get four documents: a test plan, a test case list, a test report, and the data files behind them.</p>
+        <p>We write every test before the run, with a rule for pass and a rule for fail. You see the list before we start.</p>
+        <p>Each test sits under one of the FDA's eight control categories. When a reviewer asks about a control, you can point to the test.</p>
+        <p>The retest of your fixes is part of every test. If the FDA asks about our report, we answer with you at no added cost.</p>
+        <details class="fold all"><summary>See what is in each document</summary>
         <table class="filing">
           <thead><tr><th scope="col">Document</th><th scope="col">What it holds</th></tr></thead>
           <tbody>
@@ -655,22 +662,7 @@ setRun();
             <tr><td>Data files</td><td>Test cases and findings as data. The report is generated from them, so the numbers match</td></tr>
           </tbody>
         </table>
-
-        </details>
-        <details class="fold" open><summary>See the categories and samples</summary>
-        <p style="margin-top:32px">The eight control categories, in the order the FDA lists them in guidance Appendix 1 and on its filing form:</p>
-        <div class="grid">
-          <div class="cell"><b>A</b><span>Authentication</span></div>
-          <div class="cell"><b>B</b><span>Authorization</span></div>
-          <div class="cell"><b>C</b><span>Cryptography</span></div>
-          <div class="cell"><b>D</b><span>Code, data and execution integrity</span></div>
-          <div class="cell"><b>E</b><span>Confidentiality</span></div>
-          <div class="cell"><b>F</b><span>Event detection and logging</span></div>
-          <div class="cell"><b>G</b><span>Resiliency and recovery</span></div>
-          <div class="cell"><b>H</b><span>Firmware and software updates</span></div>
-        </div>
-
-        <figure class="sample" style="margin-left:0;margin-right:0">
+        <figure class="sample" style="margin-top:28px;margin-left:0;margin-right:0">
           <figcaption class="cap">Sample layout. Example rows, no results shown.</figcaption>
           <div class="doc">
             <div class="doc-head" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -681,61 +673,43 @@ setRun();
                 </thead>
                 <tbody>
                   <tr><td>TC-001</td><td><span class="lt">A</span> Authentication</td><td>Penetration</td><td>The server refuses a session with no valid login.</td><td>Any request returns patient data without a login.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
-                  <tr><td>TC-002</td><td><span class="lt">C</span> Cryptography</td><td>Vulnerability</td><td>No hardcoded keys or default passwords in the build.</td><td>Any key or password is found in the code or the image.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
-                  <tr><td>TC-003</td><td><span class="lt">H</span> Firmware and software updates</td><td>Threat mitigation</td><td>An update with a bad signature is rejected.</td><td>The device installs an unsigned update.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
+                  <tr><td>TC-002</td><td><span class="lt">C</span> Cryptography</td><td>Vulnerability</td><td>No hardcoded keys or default passwords in the build.</td><td>Any key or password is found in the code or the build.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
+                  <tr><td>TC-003</td><td><span class="lt">H</span> Firmware and software updates</td><td>Threat mitigation</td><td>An update with a bad signature is rejected.</td><td>The app or server accepts an unsigned update.</td><td><span class="cbs"><span><span class="cb"></span>Pass</span><span><span class="cb"></span>Fail</span></span></td><td></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </figure>
-
-        <figure class="sample toc" style="margin-left:0;margin-right:0">
-          <figcaption class="cap">Sample layout. Report contents.</figcaption>
-          <div class="doc">
-            <div class="doc-head" aria-hidden="true"><i></i><i></i><i></i></div>
-            <ol>
-              <li><span class="n">1</span><span>Summary</span></li>
-              <li><span class="n">2</span><span>Testers</span><span class="src">V.C part 1</span></li>
-              <li><span class="n">3</span><span>Scope</span><span class="src">V.C part 2</span></li>
-              <li><span class="n">4</span><span>Duration</span><span class="src">V.C part 3</span></li>
-              <li><span class="n">5</span><span>Methods</span><span class="src">V.C part 4</span></li>
-              <li><span class="n">6</span><span>Vulnerability testing detail</span></li>
-              <li><span class="n">7</span><span>Findings</span><span class="src">V.C part 5</span></li>
-              <li><span class="n">8</span><span>Coverage by category, A to H</span></li>
-              <li><span class="n">9</span><span>Traceability: threat, test, finding</span></li>
-              <li><span class="n">10</span><span>Retest results</span></li>
-            </ol>
-          </div>
-        </figure>
-</details>
+        </details>
         <script>if(window.matchMedia("(max-width:700px)").matches)document.querySelectorAll("details.fold").forEach(function(d){d.open=false})</script>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5 -->
-<section class="band" aria-labelledby="h-5">
+<section class="band" aria-labelledby="h-who">
   <div class="wrap">
     <div class="sec">
-      <div class="num">5</div>
+      <div class="num"></div>
       <div>
-        <h2 id="h-5">Who tests your device.</h2>
-        <p>We build AI for a living. We know what these tools can now do to software, because we build with them every day. We point them at your device before someone else does.</p>
-        <p>We are two engineers who have built AI and security systems at Amazon and Meta.</p>
-        <p>Every test is run and signed by our AI security engineer. We are independent of your development team. That is the first thing the FDA's guidance asks a penetration test report to show.</p>
+        <h2 id="h-who">Who runs your test.</h2>
+        <p>Two of us run every test.</p>
+        <p><a href="https://www.linkedin.com/in/wenwen-li-b96b8b208/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:500;text-underline-offset:3px">Wenwen Li</a> runs your test and signs the report. Her background is security engineering at Amazon.</p>
+        <p><a href="https://www.linkedin.com/in/mahmud-ahmed/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:500;text-underline-offset:3px">Mahmud Ahmed</a> builds the swarm. His background is AI product engineering at Meta.</p>
+        <p>We are a new firm. You work with the two of us from the first call to the retest.</p>
+        <p>We are outside your development team, and the report says so. FDA guidance asks a test report to show who tested and how independent they were.</p>
+        <p style="margin-top:16px"><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6 -->
-<section class="band tint" aria-labelledby="h-6">
+<section class="band tint" aria-labelledby="h-fit">
   <div class="wrap">
     <div class="sec">
-      <div class="num">6</div>
+      <div class="num"></div>
       <div>
-        <h2 id="h-6">Who we take on, and what we will not do.</h2>
+        <h2 id="h-fit">Who we take on, and what we will not do.</h2>
         <div class="fit">
           <div class="yes">
             <p><strong>We test software.</strong> We are a fit if your product is, or has, any of these:</p>
@@ -745,6 +719,7 @@ setRun();
               <li>A cloud service or an API</li>
               <li>Software updates sent to devices already in use</li>
             </ul>
+            <p>Run filings for clients? We test under our name and you keep the client.</p>
           </div>
           <div class="no">
             <p><strong>What we will not do:</strong></p>
@@ -755,55 +730,27 @@ setRun();
             </ul>
           </div>
         </div>
-        <p style="margin-top:24px">Filing soon? Our agents work at the same time, so a test moves fast. Tell us your date on the call, and you will know before we hang up if we can make it.</p>
-        <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
+        <p style="margin-top:16px"><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7 -->
-<section class="band" aria-labelledby="h-7">
+<section class="band dark-band" id="call" aria-labelledby="h-call">
   <div class="wrap">
     <div class="sec">
-      <div class="num">7</div>
+      <div class="num"></div>
       <div>
-        <h2 id="h-7">If you run FDA submissions for clients.</h2>
-        <p>We work as your testing firm. You keep the client and the filing. We scope with you, test, and hand you the four documents under our name as the independent tester.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 -->
-<section class="band tint" aria-labelledby="h-8">
-  <div class="wrap">
-    <div class="sec">
-      <div class="num">8</div>
-      <div>
-        <h2 id="h-8">Our promise on the report.</h2>
-        <p class="stamp" style="background:#fff">If the FDA asks a question about our test report, we answer it with you at no added cost. The retest of your fixes is included in every test.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 -->
-<section class="band dark-band" id="call" aria-labelledby="h-9">
-  <div class="wrap">
-    <div class="sec">
-      <div class="num">9</div>
-      <div>
-        <h2 id="h-9">Here is what happens when you book.</h2>
+        <h2 id="h-call">We want to hear how your last security test went.</h2>
         <ol class="next">
           <li><b>1</b><span>You pick a 15-minute slot.</span></li>
-          <li><b>2</b><span>You tell us what the device does, what software it runs, and when you plan to file.</span></li>
-          <li><b>3</b><span>We tell you what a test would cover, and whether we are the right firm for it.</span></li>
-          <li><b>4</b><span>You leave with our test checklist: the FDA's Appendix 1 split into 71 checks, sorted under categories A to H. It is yours to keep.</span></li>
+          <li><b>2</b><span>We ask who ran your last test, how long you waited, and what you would change.</span></li>
+          <li><b>3</b><span>If you have a filing coming, we tell you what we would test first.</span></li>
+          <li><b>4</b><span>You leave with our 71-check test list, sorted under the FDA's categories A to H. It is yours to keep.</span></li>
         </ol>
-        <p class="nodemo">There is nothing to sign on the call.</p>
+        <p class="nodemo">There is nothing to sign and nothing to buy on the call.</p>
         <p><a class="btn" href="https://calendly.com/mahmudahmednyc/15-minute-call" onclick="if(window.Calendly){Calendly.initPopupWidget({url:this.href});return false;}">Book a 15-minute call</a></p>
-        <p class="ps">P.S. If a call is too much this week, reply to the email that brought you here with one line: your filing date and what your software runs on. We will tell you what we would test first.</p>
+        <p class="ps">P.S. If a call is too much this week, reply to the email that brought you here with one line: who ran your last test, and what you would change.</p>
       </div>
     </div>
   </div>
